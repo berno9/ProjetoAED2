@@ -1,0 +1,41 @@
+{
+  "title": "Flight Network Analysis",
+  "tagline": "Graph algorithms on 3,019 airports and 63,832 flights: reachability, every minimum-stop route between two places, busiest hubs, essential airports and the network's diameter.",
+  "year": 2024,
+  "context": "University course (FEUP – Algoritmos e Estruturas de Dados, L.EIC, 2023/24)",
+  "team": [
+    { "name": "Alexandre Costa", "role": "Airport graph and CSV loading, BFS queries (destinations, reachability with X stopovers, diameter), best-flight search with airport/city/coordinate endpoints, airline filter and fewest-airlines option, final integration" },
+    { "name": "Bárbara Vilar Ribeiro", "role": "Terminal interfaces for queries 1–6" },
+    { "name": "Bernardo Costa", "role": "Project skeleton and Graph template, first versions of top-k traffic and essential airports, Doxygen documentation" }
+  ],
+  "myRole": "Built the airport graph and most of the algorithms: the BFS-based reachability and diameter queries and the best-flight search, which returns every minimum-stop itinerary between airports, cities or coordinates, with an airline filter and a fewest-airlines option. Later built the interactive world-map visualizer (a JavaScript port of the C++ algorithms, verified against the original program) and fixed the program to build and run on macOS and Linux.",
+  "tags": ["algorithms", "graphs", "bfs", "cpp", "university", "visualization"],
+  "tech": ["C++17", "CMake", "BFS", "DFS", "Articulation points", "Haversine", "Doxygen", "JavaScript", "Canvas"],
+  "highlights": [
+    "Level-by-level BFS that returns every itinerary with the minimum number of flights: 61 three-flight options from Porto to Sydney, 10 when keeping only those with the fewest airlines",
+    "One multi-source, multi-target search serves airport, city and geographic-coordinate endpoints (nearest airport by Haversine distance), with an airline allow-list",
+    "Network statistics on 3,019 airports: diameter of 12 flights from one BFS per airport, top-k hubs by degree, and 315 essential airports from a num/low DFS",
+    "Interactive world-map visualizer replaying the searches, checked against the C++ program with 105/105 matching results"
+  ],
+  "media": {
+    "hero": "media/hero.gif",
+    "thumbnail": "media/thumbnail.png",
+    "screenshots": [
+      "media/screenshots/01-reach.png",
+      "media/screenshots/02-best-flight.png",
+      "media/screenshots/03-city-name-quirk.png",
+      "media/screenshots/04-busiest.png",
+      "media/screenshots/05-essential.png",
+      "media/screenshots/06-longest-trip.png",
+      "media/screenshots/07-terminal-menu.png",
+      "media/screenshots/08-terminal-best-flight.png"
+    ],
+    "clips": ["media/clips/visualizer-demo.mp4"]
+  },
+  "links": {
+    "repo": "https://github.com/berno9/ProjetoAED2",
+    "video": "",
+    "demo": "visualizer/index.html",
+    "report": ""
+  }
+}

@@ -9,7 +9,7 @@
 //Interface inicial:
 std::string addspasces(std::string str, int nr){
     std::string res;
-    for(int i = 0; i<(nr-str.size()); i++){
+    for(int i = 0; i < nr - (int)str.size(); i++){
         res.push_back(' ');
     }
     return res;
@@ -79,7 +79,7 @@ void Menu::secBase(){
 
     int k;
     std::cout<<"Opcao: ";
-    std::cin>>k;
+    std::cin >> k; std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     switch (k) {
         case 0:
             std::cout << "A sair ..." << std::endl;
@@ -485,7 +485,7 @@ void Menu::nFlightPerAirlineOneInterface(std::string airline) {
 
     std::cout<<"Voltar?";
     std::string k;
-    std::cin >> k;
+    std::cin >> k; std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     if (k == "0"){
         std::cout << std::endl << "A sair ..." << std::endl;
         nFlightPerAirlineInterfaceChoise();
@@ -514,7 +514,7 @@ void Menu::nFlightPerAirlineInterfaceAll() {
 
     std::cout<<"Voltar?";
     std::string k;
-    std::cin >> k;
+    std::cin >> k; std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     if (k == "0"){
         std::cout << std::endl << "A sair ..." << std::endl;
         nFlightPerAirlineInterface();
@@ -570,7 +570,7 @@ void Menu:: differentCountriesInterface() {
 
     std::cout << "Opcao: ";
     std::string k;
-    std::cin >> k;
+    std::cin >> k; std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     if (k == "0"){
         std::cout << std::endl << "A sair ..." << std::endl;
         secBase();
@@ -704,7 +704,7 @@ void Menu::diffCountriesAirportShowInterface(Vertex<Airport>* airport) {
 
     std::cout << "Voltar? ";
     std::string k;
-    std::cin >> k;
+    std::cin >> k; std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     if (k == "0"){
         std::cout << std::endl << "A sair ..." << std::endl;
         diffCountriesAirportChoiseInterface();
@@ -791,7 +791,7 @@ void Menu::nDestinationsTypeInterface(Vertex<Airport>* airport){
 
     std::cout<<"Opcao: ";
     int k;
-    std::cin>>k;
+    std::cin >> k; std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
     switch(k){
         case 0:
@@ -1009,7 +1009,7 @@ void Menu::nReachableDestinationsTypeInterface(Vertex<Airport>* airport){
 
     std::cout<<"Opcao: ";
     int k;
-    std::cin>>k;
+    std::cin >> k; std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
     switch(k){
         case 0:
@@ -1060,7 +1060,7 @@ void Menu::nReachableDestinationsStopsInterface(Vertex<Airport>* airport, int de
     int escalas;
     std::cin.clear();
     std::cin.sync();
-    std::cin>>escalas;
+    std::cin >> escalas; std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
     switch (escalas) {
         case -1:
@@ -1386,7 +1386,7 @@ void Menu::essentialAirportsInterface(){
     int k;
     std::cin.clear();
     std::cin.sync();
-    std::cin>> k;
+    std::cin >> k; std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     if (k == 0){
         std::cout << std::endl << "A sair ..." << std::endl;
         secBase();
@@ -1755,7 +1755,7 @@ void Menu::AirportToAirportInterfaceResult(int i ,int d,vector<std::string>airli
     std::string k;
     std::cin.clear();
     std::cin.sync();
-    std::cin>> k;
+    std::cin >> k; std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     if (k == "0") {
         std::cout << std::endl << "A sair ..." << std::endl;
         AirportToAirportInterface(i,d,airlines,minimize);}
@@ -1857,7 +1857,7 @@ void Menu::AirportToCityInterfaceResult(int i ,int d,vector<std::string>airlines
     std::string k;
     std::cin.clear();
     std::cin.sync();
-    std::cin>> k;
+    std::cin >> k; std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     if (k == "0") {
         std::cout << std::endl << "A sair ..." << std::endl;
         AirportToCityInterface(i,d,airlines,minimize);
@@ -1950,7 +1950,7 @@ void Menu::AirportToGeoCordinatesInterfaceResult(int i, int d, vector<std::strin
     std::string k;
     std::cin.clear();
     std::cin.sync();
-    std::cin>> k;
+    std::cin >> k; std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     if (k == "0") {
         std::cout << std::endl << "A sair ..." << std::endl;
         AirportToGeoCordinatesInterface(i,d,airlines,minimize);
@@ -2031,7 +2031,7 @@ void Menu::CityToCityInterfaceResult(int i, int d, vector<std::string> airlines,
     std::string k;
     std::cin.clear();
     std::cin.sync();
-    std::cin>> k;
+    std::cin >> k; std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     if (k == "0") {
         std::cout << std::endl << "A sair ..." << std::endl;
         CityToCityInterface(i,d,airlines,minimize);
@@ -2109,7 +2109,7 @@ void Menu::CityToAirportInterfaceResult(int i, int d,vector<std::string>airlines
     std::string k;
     std::cin.clear();
     std::cin.sync();
-    std::cin>> k;
+    std::cin >> k; std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     if (k == "0") {
         std::cout << std::endl << "A sair ..." << std::endl;
         CityToAirportInterface(i,d,airlines,minimize);
@@ -2203,7 +2203,7 @@ void Menu::CityToGeoCordinatesInterfaceResult(int i, int d, vector<std::string>a
     std::string k;
     std::cin.clear();
     std::cin.sync();
-    std::cin>> k;
+    std::cin >> k; std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     if (k == "0") {
         std::cout << std::endl << "A sair ..." << std::endl;
         CityToGeoCordinatesInterface(i,d,airlines,minimize);
@@ -2306,7 +2306,7 @@ void Menu::GeoCordinatesToAirportInterfaceResult(int i,int d,vector<std::string>
     std::string k;
     std::cin.clear();
     std::cin.sync();
-    std::cin>> k;
+    std::cin >> k; std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     if (k == "0") {
         std::cout << std::endl << "A sair ..." << std::endl;
         GeoCordinatesToAirportInterface(i,d,airlines,minimize);
@@ -2405,7 +2405,7 @@ void Menu::GeoCordinatesToCityInterfaceResult(int i,int d,vector<std::string>air
     std::string k;
     std::cin.clear();
     std::cin.sync();
-    std::cin>> k;
+    std::cin >> k; std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     if (k == "0") {
         std::cout << std::endl << "A sair ..." << std::endl;
         GeoCordinatesToCityInterface(i,d,airlines,minimize);
@@ -2521,7 +2521,7 @@ void Menu::GeoCordinatesToGeoCordinatesInterfaceResult(int i,int d,vector<std::s
     std::string k;
     std::cin.clear();
     std::cin.sync();
-    std::cin>> k;
+    std::cin >> k; std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     if (k == "0") {
         std::cout << std::endl << "A sair ..." << std::endl;
         GeoCordinatesToGeoCordinatesInterface(i,d,airlines,minimize);

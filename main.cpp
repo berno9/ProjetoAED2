@@ -6,7 +6,7 @@
 #include <unordered_map>
 
 void loadAirports(Graph<Airport> &g,unordered_map<std::string,std::string> &nameToCodeAirport,unordered_set<std::string> &cities) {
-    ifstream aeroportos("airports.csv");
+    ifstream aeroportos("data/airports.csv");
     vector<string> temp;
     string line;
     getline(aeroportos, line);  //ignorar a primeira linha
@@ -25,7 +25,7 @@ void loadAirports(Graph<Airport> &g,unordered_map<std::string,std::string> &name
 }
 
 void loadAirlines(unordered_map<std::string ,Airline> &airlines,unordered_set<std::string> &airlinesNames,unordered_set<std::string> &airlinesCodes) {
-    ifstream linhas("airlines.csv");
+    ifstream linhas("data/airlines.csv");
     vector<string> temp;
     string line;
     getline(linhas, line);  //ignorar a primeira linha
@@ -44,7 +44,7 @@ void loadAirlines(unordered_map<std::string ,Airline> &airlines,unordered_set<st
 }
 
 void loadFlights(vector<Flight>& flights) {
-    ifstream voos("flights.csv");
+    ifstream voos("data/flights.csv");
     vector<string> temp;
     string line;
     getline(voos, line);  //ignorar a primeira linha

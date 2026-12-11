@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flight Network: graph algorithms on a world map</title>
+  <meta name="description" content="Interactive visualizer for a flight-network analysis tool: BFS reachability, minimum-stop route search, busiest and essential airports on 3,019 airports and 63,832 flights.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="stage" id="stage" aria-label="World flight network map">
+      <canvas id="base"></canvas>
+      <canvas id="fx"></canvas>
+      <div class="legend" id="legend" aria-hidden="true"></div>
+      <div class="zoom" aria-label="Zoom">
+        <button id="zoomIn" title="Zoom in">+</button>
+        <button id="zoomOut" title="Zoom out">−</button>
+        <button id="zoomReset" title="Reset view">⟲</button>
+      </div>
+      <div class="hint" id="hint"></div>
+      <div id="tooltip" class="tooltip" hidden></div>
+    </section>
+
+    <aside class="panel">
+      <header class="panel-head">
+        <h1>Flight Network</h1>
+        <p class="sub"><b id="hAirports">3,019</b> airports · <b id="hFlights">63,832</b> flights · <b id="hAirlines">444</b> airlines</p>
+        <div class="seg tabs" role="tablist" aria-label="Mode">
+          <button data-tab="reach" class="on" role="tab">Reach</button>
+          <button data-tab="route" role="tab">Best flight</button>
+          <button data-tab="network" role="tab">Network</button>
+        </div>
+      </header>
+
+      <!-- ------------------------------------------------------------ Reach -->
+      <section class="tab" data-tab="reach">
+        <p class="explain">Pick an airport and watch a breadth-first search spread across the network, one flight at a time.</p>
+        <label class="field">Airport
+          <div class="picker" data-picker="reach"><input id="reachInput" autocomplete="off" spellcheck="false" placeholder="Code, name or city"><ul class="suggest" hidden></ul></div>
+        </label>
+        <label class="field">Maximum stopovers <output id="stopsOut">2</output>
+          <input type="range" id="stops" min="0" max="4" value="2">
+        </label>
+        <div class="row">
+          <button class="btn primary" id="reachRun">▶ Run search</button>
+          <button class="btn" id="reachClear">Clear</button>
+        </div>
+        <div class="card" id="airportCard" hidden></div>
+        <table class="levels" id="reachTable" hidden>
+          <thead><tr><th>Flights</th><th>New</th><th>Airports</th><th>Cities</th><th>Countries</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="note" id="reachNote" hidden></p>
+      </section>
+
+      <!-- ------------------------------------------------------- Best flight -->
+      <section class="tab" data-tab="route" hidden>
+        <p class="explain">Minimum-stop itineraries between airports, cities or any point on the map (nearest airport), optionally restricted to some airlines.</p>
+        <div class="presets" id="presets"></div>
+        <div class="endpoint" data-end="from">
+          <div class="endpoint-head"><span>From</span>
+            <div class="seg mini"><button data-type="airport" class="on">Airport</button><button data-type="city">City</button><button data-type="geo">Point</button></div></div>
+          <div class="picker" data-picker="from"><input autocomplete="off" spellcheck="false"><ul class="suggest" hidden></ul></div>
+        </div>
+        <div class="endpoint" data-end="to">
+          <div class="endpoint-head"><span>To</span>
+            <div class="seg mini"><button data-type="airport" class="on">Airport</button><button data-type="city">City</button><button data-type="geo">Point</button></div></div>
+          <div class="picker" data-picker="to"><input autocomplete="off" spellcheck="false"><ul class="suggest" hidden></ul></div>
+        </div>
+        <label class="field">Only these airlines <span class="muted">(codes or names, comma-separated; empty = any)</span>
+          <input id="airlines" autocomplete="off" spellcheck="false" placeholder="e.g. TAP, Emirates">
+        </label>
+        <label class="check"><input type="checkbox" id="minimize"> Fewest airlines only</label>
+        <div class="row">
+          <button class="btn primary" id="routeRun">▶ Find flights</button>
+          <button class="btn" id="routeClear">Clear</button>
+        </div>
+        <div id="routeSummary" class="summary" hidden></div>
+        <ol class="itins" id="itins"></ol>
+      </section>
+
+      <!-- ----------------------------------------------------------- Network -->
+      <section class="tab" data-tab="network" hidden>
+        <div class="seg sub-tabs">
+          <button data-net="busiest" class="on">Busiest</button>
+          <button data-net="essential">Essential</button>
+          <button data-net="longest">Longest trip</button>
+        </div>
+        <div class="net" data-net="busiest">
+          <p class="explain">Airports with the most departures + arrivals (in-degree + out-degree).</p>
+          <label class="field">Top <output id="topOut">15</output>
+            <input type="range" id="topK" min="1" max="40" value="15"></label>
+          <ol class="bars" id="bars"></ol>
+        </div>
+        <div class="net" data-net="essential" hidden>
+          <p class="explain">Articulation points of the network, treated as undirected: remove one and some airports can no longer reach the rest.</p>
+          <div class="big"><b id="essCount">315</b> essential airports</div>
+          <p class="note" id="essNote"></p>
+          <input id="essFilter" class="filter" placeholder="Filter by code, name or country" autocomplete="off">
+          <ul class="ess-list" id="essList"></ul>
+        </div>
+        <div class="net" data-net="longest" hidden>
+          <p class="explain">The diameter of the network: the largest number of flights needed between two airports, even taking the best route. Found with one BFS per airport.</p>
+          <div class="big"><b id="tripStops">12</b> flights</div>
+          <p class="trip-route" id="tripRoute"></p>
+          <p class="muted small">Pairs that need that many flights (as the original prints them). Click one to draw a shortest route between them.</p>
+          <ol class="pairs" id="pairs"></ol>
+        </div>
+      </section>
+
+      <footer class="panel-foot">
+        <span>A JavaScript port of the project's C++ algorithms, checked against the original program's output. <a href="https://github.com/berno9/ProjetoAED2" target="_blank" rel="noopener">Source</a></span>
+        <span class="speed">Speed <input type="range" id="speed" min="0.25" max="3" step="0.25" value="1"></span>
+      </footer>
+    </aside>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="network.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
