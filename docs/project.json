@@ -8,7 +8,7 @@
     { "name": "Bárbara Vilar Ribeiro", "role": "Terminal interfaces for queries 1–6" },
     { "name": "Bernardo Costa", "role": "Project skeleton and Graph template, first versions of top-k traffic and essential airports, Doxygen documentation" }
   ],
-  "myRole": "Built the airport graph and most of the algorithms: the BFS-based reachability and diameter queries and the best-flight search, which returns every minimum-stop itinerary between airports, cities or coordinates, with an airline filter and a fewest-airlines option. Later built the interactive world-map visualizer (a JavaScript port of the C++ algorithms, verified against the original program) and fixed the program to build and run on macOS and Linux.",
+  "myRole": "Built the airport graph and most of the algorithms: the BFS-based reachability and diameter queries and the best-flight search, which returns every minimum-stop itinerary between airports, cities or coordinates, with an airline filter and a fewest-airlines option.",
   "tags": ["algorithms", "graphs", "bfs", "cpp", "university", "visualization"],
   "tech": ["C++17", "CMake", "BFS", "DFS", "Articulation points", "Haversine", "Doxygen", "JavaScript", "Canvas"],
   "highlights": [
